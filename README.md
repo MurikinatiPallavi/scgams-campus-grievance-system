@@ -1,0 +1,1 @@
+# scgams-campus-grievance-system
