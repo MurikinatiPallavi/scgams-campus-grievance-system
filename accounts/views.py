@@ -1,11 +1,16 @@
 import hashlib
+import logging
 import secrets
 import time
 
+from django.conf import settings
 from django.core.mail import send_mail
 from django.shortcuts import redirect, render
 
+from complaints.models import Complaint
 from .models import Student
+
+logger = logging.getLogger(__name__)
 
 OTP_VALID_SECONDS = 300   # 5 minutes
 MAX_ATTEMPTS = 3
@@ -13,6 +18,19 @@ MAX_ATTEMPTS = 3
 
 def _hash(value):
     return hashlib.sha256(value.encode()).hexdigest()
+
+
+def home_view(request):
+    total = Complaint.objects.count()
+    resolved = Complaint.objects.filter(status="Resolved").count()
+    open_count = Complaint.objects.exclude(status__in=["Resolved", "Rejected"]).count()
+    recent = Complaint.objects.filter(status="Resolved").order_by("-id")[:5]
+    return render(request, "accounts/home.html", {
+        "total": total,
+        "resolved": resolved,
+        "open_count": open_count,
+        "recent": recent,
+    })
 
 
 def login_view(request):
@@ -26,14 +44,18 @@ def login_view(request):
             request.session["otp_hash"] = _hash(otp)
             request.session["otp_expires"] = time.time() + OTP_VALID_SECONDS
             request.session["otp_attempts"] = 0
-            send_mail(
-                subject="Your SCGAMS verification code",
-                message=f"Your code is {otp}. It is valid for 5 minutes.",
-                from_email="noreply@scgams.local",
-                recipient_list=[student.email],
-            )
-        # Same response whether or not the roll number exists,
-        # so nobody can use this page to find valid roll numbers.
+            try:
+                send_mail(
+                    subject="Your SCGAMS verification code",
+                    message=f"Your code is {otp}. It is valid for 5 minutes.",
+                    from_email=settings.DEFAULT_FROM_EMAIL,
+                    recipient_list=[student.email],
+                )
+            except Exception:
+                # Log it, but show the same page, so a failure cannot reveal
+                # which roll numbers exist.
+                logger.exception("Could not send the OTP email")
+        # Same response whether or not the roll number exists.
         return redirect("verify")
 
     return render(request, "accounts/login.html")
@@ -51,7 +73,7 @@ def verify_view(request):
             request.session.flush()
             error = "Code expired or too many attempts. Please start again."
         elif secrets.compare_digest(_hash(entered), otp_hash):
-            request.session.flush()            # new session, roll number is gone
+            request.session.flush()             # new session, roll number is gone
             request.session["verified"] = True  # only this flag is kept
             return redirect("verified")
         else:

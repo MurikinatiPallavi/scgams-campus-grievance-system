@@ -1,0 +1,76 @@
+:root {
+  --primary: #14213d;
+  --secondary: #22345c;
+  --accent: #f2a900;
+  --primary-fg: #ffffff;
+  --header-color: #ffffff;
+  --header-branding-color: #ffffff;
+  --header-bg: #14213d;
+  --header-link-color: #ffffff;
+  --breadcrumbs-bg: #22345c;
+  --breadcrumbs-fg: #dbe3f1;
+  --breadcrumbs-link-fg: #ffffff;
+  --link-fg: #1c3d8f;
+  --link-hover-color: #14213d;
+  --body-bg: #eef2f7;
+  --button-bg: #14213d;
+  --button-hover-bg: #22345c;
+  --default-button-bg: #14213d;
+  --default-button-hover-bg: #22345c;
+  --object-tools-bg: #14213d;
+  --object-tools-hover-bg: #22345c;
+  --font-family-primary: "Source Sans 3", system-ui, sans-serif;
+}
+
+#site-name a {
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+/* Login page: centred card that never gets wider than the screen */
+body.login { background: var(--body-bg); overflow-x: hidden; }
+.login #header { justify-content: center; padding: 1.1rem 1rem; }
+.login #container {
+  width: min(26rem, calc(100vw - 2rem));
+  min-width: 0;
+  margin: 3rem auto;
+  border: 1px solid #d3dbe7;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px -14px rgba(20, 33, 61, 0.4);
+}
+.login #content { padding: 1.5rem; }
+.login .form-row input { width: 100%; box-sizing: border-box; }
+.login .submit-row input { width: 100%; padding: 0.7rem; border-radius: 8px; }
+
+/* List tables: wrap text instead of scrolling sideways */
+#changelist .changelist-form-container,
+#changelist-form { min-width: 0; max-width: 100%; }
+#result_list { width: 100%; table-layout: auto; }
+#result_list th,
+#result_list td { white-space: normal; overflow-wrap: anywhere; padding: 0.6rem 0.75rem; }
+#result_list thead th { white-space: normal; }
+
+/* Turn off sticky table parts so nothing follows the scroll */
+#changelist .results { overflow: visible; }
+#changelist table thead th { position: static; }
+#changelist .actions,
+#changelist-filter,
+#changelist .paginator { position: static; }
+
+/* Fixed layout: the header and column titles stay in place, only the rows scroll */
+#header { position: sticky; top: 0; z-index: 100; }
+
+#changelist #result_list thead th {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: #e3e9f3;
+}
+
+#changelist div.results {
+  max-height: calc(100vh - 18rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+}

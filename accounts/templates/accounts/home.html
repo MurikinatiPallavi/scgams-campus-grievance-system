@@ -1,0 +1,81 @@
+{% extends "accounts/base.html" %}
+{% block title %}Report a campus problem{% endblock %}
+{% block content %}
+
+<section class="hero">
+  <div>
+    <h1>Report what is broken on campus without putting your name on it.</h1>
+    <p class="lead">Verify once that you are a student. Your complaint is saved without your roll number, and you follow it with a private receipt.</p>
+    <a class="btn" href="{% url 'login' %}">Report a problem</a>
+    <a class="btn ghost" href="{% url 'track_complaint' %}">Track a complaint</a>
+  </div>
+  <div>
+    <div class="receipt sample" aria-hidden="true">
+      <div class="receipt-head">Keep this receipt</div>
+      <div class="receipt-body">
+        <div class="field-row"><div><span class="k">Complaint ID</span><span class="mono">7c1e0b3a-5d42-4f0e-9a1b-2e8c6d4f1a90</span></div></div>
+        <div class="field-row"><div><span class="k">Secret token</span><span class="mono secret">sample-token-not-real</span></div></div>
+      </div>
+    </div>
+    <span class="sample-tag">A sample receipt. Yours is shown once, after you submit.</span>
+  </div>
+</section>
+
+<section class="stats" aria-label="Complaint statistics">
+  <div><strong data-count="{{ total }}">{{ total }}</strong><span>complaints received</span></div>
+  <div><strong data-count="{{ open_count }}">{{ open_count }}</strong><span>still open</span></div>
+  <div><strong data-count="{{ resolved }}">{{ resolved }}</strong><span>resolved</span></div>
+</section>
+{% if total == 0 %}
+<p class="lead">No complaints yet. The first report starts the record, and nobody will know it came from you.</p>
+{% endif %}
+
+<h2 class="section-title">How it works</h2>
+<ol class="how">
+  <li><h3>Verify</h3><p>Enter your roll number. We email a code to your college address.</p></li>
+  <li><h3>Describe</h3><p>Choose the department, category and priority, then say what is wrong.</p></li>
+  <li><h3>Keep your receipt</h3><p>You get a complaint ID and a secret token. We cannot recover the token.</p></li>
+  <li><h3>Follow progress</h3><p>Use your receipt on the tracking page. No login needed.</p></li>
+</ol>
+
+{% if recent %}
+<h2 class="section-title">Recently resolved</h2>
+<ul class="resolved">
+  {% for c in recent %}
+  <li>
+    <span>{{ c.get_category_display }} in {{ c.get_department_display }}</span>
+    <span class="tick">Resolved. Submitted {{ c.created_date }}</span>
+  </li>
+  {% endfor %}
+</ul>
+{% endif %}
+
+<h2 class="section-title">Questions</h2>
+<div class="faq">
+  <details>
+    <summary>Can anyone see who I am?</summary>
+    <p>The complaint is saved with no roll number or user ID. Your roll number is used only to send the verification code. Dates are stored without the time of day.</p>
+  </details>
+  <details>
+    <summary>What if I lose my token?</summary>
+    <p>It cannot be recovered, because only a scrambled version is stored. Download your receipt as soon as you submit.</p>
+  </details>
+  <details>
+    <summary>Who reads my complaint?</summary>
+    <p>The administration reviews it and forwards it to the right head of department or the Director.</p>
+  </details>
+  <details>
+    <summary>Can I send more than one complaint?</summary>
+    <p>Yes. Each verification works for one complaint, so verify again for the next one.</p>
+  </details>
+</div>
+
+<section class="cta-band">
+  <h2>Something needs fixing? It takes about two minutes.</h2>
+  <div>
+    <a class="btn" href="{% url 'login' %}">Report a problem</a>
+    <a class="btn ghost" href="{% url 'track_complaint' %}">Track a complaint</a>
+  </div>
+</section>
+
+{% endblock %}

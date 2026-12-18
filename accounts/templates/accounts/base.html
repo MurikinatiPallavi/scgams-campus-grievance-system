@@ -1,0 +1,34 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}SCGAMS{% endblock %} | Campus Grievance System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'accounts/app.css' %}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="bar">
+      <a class="brand" href="{% url 'home' %}">SCGAMS<small>Campus grievance system</small></a>
+      <nav>
+        <a href="{% url 'login' %}" {% if request.resolver_match.url_name == 'login' %}aria-current="page"{% endif %}>Submit a complaint</a>
+        <a href="{% url 'track_complaint' %}" {% if request.resolver_match.url_name == 'track_complaint' %}aria-current="page"{% endif %}>Track a complaint</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    Complaints are stored without your roll number. Your roll number is only used to check that you are a student.
+  </footer>
+
+  <script src="{% static 'accounts/app.js' %}"></script>
+</body>
+</html>
