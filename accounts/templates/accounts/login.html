@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>SCGAMS Login</title>
+</head>
+<body>
+<h1>Capmus grievance system</h1>
+<p>
+Enter your roll number to receive a verification code.</p>
+<form method="post">
+{% csrf_token %}
+<input type="text" name="roll_no" placeholder="Roll Number" required>
+<button type="Submit">Send code</button>
+</form>
+</body>
+</html>

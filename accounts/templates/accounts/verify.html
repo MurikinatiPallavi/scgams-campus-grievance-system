@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head><title>Verify</title></head>
+<body>
+  <h1>Enter your code</h1>
+  <p>If your roll number is registered, a code has been sent to your email.</p>
+  {% if error %}<p style="color:red">{{ error }}</p>{% endif %}
+  <form method="post">
+    {% csrf_token %}
+    <input type="text" name="otp" placeholder="6-digit code" maxlength="6" required>
+    <button type="submit">Verify</button>
+  </form>
+  <p><a href="{% url 'login' %}">Start again</a></p>
+</body>
+</html>
