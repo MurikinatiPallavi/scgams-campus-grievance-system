@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+<head><title>Submit Complaint</title></head>
+<body>
+  <h1>Submit a complaint</h1>
+  <p>Your identity is not stored with this complaint.</p>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Submit</button>
+  </form>
+</body>
+</html>
