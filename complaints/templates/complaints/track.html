@@ -1,24 +1,48 @@
-<!DOCTYPE html>
-<html>
-<head><title>Track Complaint</title></head>
-<body>
-  <h1>Track your complaint</h1>
-  {% if error %}<p style="color:red">{{ error }}</p>{% endif %}
-  <form method="post">
-    {% csrf_token %}
-    <input type="text" name="complaint_id" placeholder="Complaint ID" required size="40">
-    <br>
-    <input type="text" name="token" placeholder="Secret token" required size="40">
-    <br>
-    <button type="submit">Check status</button>
-  </form>
-  {% if result %}
-    <h2>Status: {{ result.status }}</h2>
-        {% if result.status_note %}<p>Note from administration: {{ result.status_note }}</p>{% endif %}
-    <p>Department: {{ result.get_department_display }}</p>
-    <p>Category: {{ result.get_category_display }}</p>
-    <p>Priority: {{ result.get_priority_display }}</p>
-    <p>Submitted on: {{ result.created_date }}</p>
+{% extends "accounts/base.html" %}
+{% block title %}Track complaint{% endblock %}
+{% block content %}
+<div class="split">
+  <section>
+    <h1>Where is my complaint?</h1>
+    <p class="lead">Enter the ID and token from your receipt. You do not need to log in.</p>
+  </section>
+  <section class="panel">
+    {% if error %}<div class="alert error" role="alert">{{ error }}</div>{% endif %}
+    <form method="post" data-once>
+      {% csrf_token %}
+      <label for="complaint_id">Complaint ID</label>
+      <input id="complaint_id" type="text" name="complaint_id" autocomplete="off" required>
+      <label for="token">Secret token</label>
+      <input id="token" type="text" name="token" autocomplete="off" required>
+      <button class="btn" type="submit" data-busy="Checking...">Check status</button>
+    </form>
+  </section>
+</div>
+
+{% if result %}
+<section class="result panel">
+  <div class="result-head">
+    <h2>Current status</h2>
+    <span class="badge {% if result.status == 'Resolved' %}ok{% elif result.status == 'Rejected' %}bad{% endif %}">{{ result.status }}</span>
+  </div>
+
+  {% if steps %}
+  <ol class="steps" aria-label="Progress">
+    {% for s in steps %}
+    <li class="{{ s.state }}"{% if s.state == "current" %} aria-current="step"{% endif %}>{{ s.name }}</li>
+    {% endfor %}
+  </ol>
   {% endif %}
-</body>
-</html>
+
+  {% if result.status_note %}<p><strong>Note from the administration:</strong> {{ result.status_note }}</p>{% endif %}
+
+  <dl class="facts">
+    <dt>Department</dt><dd>{{ result.get_department_display }}</dd>
+    <dt>Category</dt><dd>{{ result.get_category_display }}</dd>
+    <dt>Priority</dt><dd>{{ result.get_priority_display }}</dd>
+    <dt>Submitted on</dt><dd>{{ result.created_date }}</dd>
+    <dt>Description</dt><dd>{{ result.description|linebreaksbr }}</dd>
+  </dl>
+</section>
+{% endif %}
+{% endblock %}

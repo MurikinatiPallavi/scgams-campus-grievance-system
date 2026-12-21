@@ -1,11 +1,26 @@
-<!DOCTYPE html>
-<html>
-<head><title>Complaint Submitted</title></head>
-<body>
-  <h1>Complaint submitted</h1>
-  <p><strong>Save these now. The token is shown only once and cannot be recovered.</strong></p>
-  <p>Complaint ID: <code>{{ complaint_id }}</code></p>
-  <p>Secret token: <code>{{ token }}</code></p>
-  <p><a href="{% url 'track_complaint' %}">Track a complaint</a></p>
-</body>
-</html>
+{% extends "accounts/base.html" %}
+{% block title %}Complaint received{% endblock %}
+{% block content %}
+<h1>Complaint received.</h1>
+<p class="lead">This receipt is the only way to follow your complaint. We cannot recover the token for you, because we never store it.</p>
+
+<div class="receipt">
+  <div class="receipt-head">Keep this receipt</div>
+  <div class="receipt-body">
+    <div class="field-row">
+      <div><span class="k">Complaint ID</span><span class="mono" id="cid">{{ complaint_id }}</span></div>
+      <div><button type="button" class="btn small ghost" data-copy="#cid">Copy</button></div>
+    </div>
+    <div class="field-row">
+      <div><span class="k">Secret token</span><span class="mono secret" id="token">{{ token }}</span></div>
+      <div>
+        <button type="button" class="btn small ghost" data-reveal="#token">Reveal</button>
+        <button type="button" class="btn small ghost" data-copy="#token">Copy</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<button class="btn" type="button" data-download>Download receipt</button>
+<a class="btn ghost" href="{% url 'track_complaint' %}">Track a complaint</a>
+{% endblock %}

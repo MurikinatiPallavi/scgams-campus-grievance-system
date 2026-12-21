@@ -7,9 +7,28 @@ from django.shortcuts import redirect, render
 from .forms import ComplaintForm
 from .models import Complaint
 
+STEPS = ["Submitted", "Assigned", "In Progress", "Resolved"]
+
 
 def hash_token(token):
     return hashlib.sha256(token.encode()).hexdigest()
+
+
+def build_steps(status):
+    """Return the progress steps for the tracking page, or None if rejected."""
+    if status == "Rejected":
+        return None
+    current = STEPS.index(status) if status in STEPS else 0
+    steps = []
+    for i, name in enumerate(STEPS):
+        if i < current:
+            state = "done"
+        elif i == current:
+            state = "done" if status == "Resolved" else "current"
+        else:
+            state = "todo"
+        steps.append({"name": name, "state": state})
+    return steps
 
 
 def submit_complaint(request):
@@ -54,4 +73,7 @@ def track_complaint(request):
         else:
             error = "Invalid complaint ID or token."   # same message for every failure
 
-    return render(request, "complaints/track.html", {"result": result, "error": error})
+    steps = build_steps(result.status) if result else None
+    return render(request, "complaints/track.html", {
+        "result": result, "error": error, "steps": steps,
+    })
