@@ -1,0 +1,21 @@
+{% extends "accounts/base.html" %}
+{% block title %}Verify{% endblock %}
+{% block content %}
+<div class="split">
+  <section>
+    <h1>Your name never travels with your complaint.</h1>
+    <p class="lead">Verify with your roll number once, report what needs fixing, and follow it with a private receipt. We keep the complaint, not the identity.</p>
+    <p class="hint">Already have a receipt? <a href="{% url 'track_complaint' %}">Track your complaint</a>.</p>
+  </section>
+  <section class="panel">
+    <h2>Verify that you are a student</h2>
+    <form method="post" data-once>
+      {% csrf_token %}
+      <label for="roll_no">Roll number</label>
+      <input id="roll_no" type="text" name="roll_no" autocomplete="off" autofocus required>
+      <p class="hint">We email a 6-digit code to the address registered with the college.</p>
+      <button class="btn" type="submit" data-busy="Sending code...">Send code</button>
+    </form>
+  </section>
+</div>
+{% endblock %}

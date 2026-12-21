@@ -1,0 +1,9 @@
+{% extends "accounts/base.html" %}
+{% block title %}Verified{% endblock %}
+{% block content %}
+<div class="narrow">
+  <h1>You are verified.</h1>
+  <p class="lead">This verification works for one complaint. After you submit, the system forgets who you are.</p>
+  <a class="btn" href="{% url 'submit_complaint' %}">Write your complaint</a>
+</div>
+{% endblock %}

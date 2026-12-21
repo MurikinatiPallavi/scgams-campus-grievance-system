@@ -1,0 +1,40 @@
+{% extends "accounts/base.html" %}
+{% block title %}Help{% endblock %}
+{% block content %}
+<div class="narrow">
+  <h1>Help</h1>
+  <p class="lead">A short guide to reporting a problem and following it.</p>
+
+  <h2 class="section-title">Reporting a problem</h2>
+  <ol class="plain">
+    <li>Click Report a problem and enter your roll number.</li>
+    <li>Type the 6-digit code that arrives in your college email. It works for 5 minutes.</li>
+    <li>Choose the department, category and priority, and describe the problem.</li>
+    <li>Save your receipt. It shows your complaint ID and secret token once.</li>
+  </ol>
+
+  <h2 class="section-title">Common problems</h2>
+  <div class="faq">
+    <details>
+      <summary>The code did not arrive</summary>
+      <p>Wait a minute and check your Spam folder. Make sure the roll number is correct, then start again from the login page.</p>
+    </details>
+    <details>
+      <summary>It says "Invalid complaint ID or token"</summary>
+      <p>Copy the ID and token from your receipt exactly, with no extra spaces. Both are needed, and the token is case sensitive.</p>
+    </details>
+    <details>
+      <summary>I lost my token</summary>
+      <p>It cannot be recovered, because only a scrambled copy is stored. If you downloaded the receipt file, the token is inside it. Otherwise you can submit the complaint again.</p>
+    </details>
+    <details>
+      <summary>Why was my complaint rejected?</summary>
+      <p>A rejected complaint shows a note from the administration on the Track page.</p>
+    </details>
+  </div>
+
+  <p>Still stuck?</p>
+  <button class="btn" type="button" data-assistant-open>Ask the assistant</button>
+  <a class="btn ghost" href="{% url 'contact' %}">Contact us</a>
+</div>
+{% endblock %}

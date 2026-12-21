@@ -1,0 +1,30 @@
+{% extends "accounts/base.html" %}
+{% block title %}About{% endblock %}
+{% block content %}
+<div class="narrow">
+  <h1>About SCGAMS</h1>
+  <p class="lead">SCGAMS is a student-built system for reporting campus maintenance problems and following them until they are fixed.</p>
+
+  <h2 class="section-title">Why it exists</h2>
+  <p>Broken fans, leaking taps and faulty wiring are usually reported by word of mouth. Nobody can see who is handling them, and many students stay quiet because they do not want to be singled out. SCGAMS gives every complaint a record and a private way to follow it.</p>
+
+  <h2 class="section-title">What it does for you</h2>
+  <ul class="plain">
+    <li>Checks that you are a student with a code sent to your college email.</li>
+    <li>Saves your complaint without your roll number or user ID.</li>
+    <li>Gives you a receipt, so you can follow the complaint without logging in.</li>
+  </ul>
+
+  <h2 class="section-title">Being built next</h2>
+  <ul class="plain">
+    <li>A staff dashboard for the administration, heads of department and the Director.</li>
+    <li>Automatic escalation of overdue complaints.</li>
+    <li>A tamper-evident log of every status change.</li>
+  </ul>
+
+  <h2 class="section-title">What it cannot promise</h2>
+  <p>We store no roll number with a complaint, and we store only the date, not the time. Because complaints are anonymous, the team cannot contact you about one. Check the Track page for updates and notes.</p>
+
+  <a class="btn" href="{% url 'login' %}">Report a problem</a>
+</div>
+{% endblock %}
